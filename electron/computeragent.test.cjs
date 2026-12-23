@@ -113,6 +113,8 @@ test('the local question stays short: the start of a long command, the rest behi
   assert.equal(a.confirmText({ task: { id: 't1' }, command: 'Get-Printer', kind: 'run' }).full, null, 'a short command has nothing more to show');
   const wide = a.confirmText({ task: { id: 't1' }, command: 'x'.repeat(500), kind: 'run' });
   assert.ok(wide.full && wide.detail.length < 400);
+  const emojiAtLimit = a.confirmText({ task: { id: 't1' }, command: `${'x'.repeat(19_999)}😀tail`, kind: 'run' });
+  assert.equal(emojiAtLimit.full, `${'x'.repeat(19_999)}😀…`, 'a command cut for Show the command keeps a whole emoji');
 });
 
 test('Dreamshift\'s own steps say what they are for; an unknown purpose falls back to the plain question', () => {
