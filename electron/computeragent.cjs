@@ -1005,7 +1005,7 @@ function confirmText({ task, command, kind, purpose }) {
   return {
     message,
     detail: `${who}\n\n${p.text}\n\n${L('A yes counts for this chat for {hours} hours.', { hours: GRANT_MS / 3_600_000 })}`,
-    full: p.cut ? (command.length > 20_000 ? `${command.slice(0, 20_000)}…` : command) : null,
+    full: p.cut ? (command.length > 20_000 ? `${[...command].slice(0, 20_000).join('')}…` : command) : null,
   };
 }
 
